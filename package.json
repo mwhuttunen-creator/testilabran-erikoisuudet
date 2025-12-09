@@ -1,0 +1,17 @@
+{
+  "name": "inventory-management-app",
+  "version": "1.0.0",
+  "description": "A modern web app to manage retail store inventory",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["inventory", "management", "retail", "web-app"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6"
+  }
+}

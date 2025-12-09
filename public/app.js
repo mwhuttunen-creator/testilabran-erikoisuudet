@@ -165,8 +165,9 @@ async function handleAddProduct(e) {
 async function updateQuantity(productId, newQuantity) {
     newQuantity = parseInt(newQuantity);
     
-    if (newQuantity < 0) {
-        showNotification('Quantity cannot be negative', 'error');
+    if (isNaN(newQuantity) || newQuantity < 0 || !Number.isInteger(newQuantity)) {
+        showNotification('Quantity must be a non-negative whole number', 'error');
+        await loadProducts();
         return;
     }
     
@@ -346,6 +347,7 @@ function showNotification(message, type) {
 
 // Escape HTML to prevent XSS
 function escapeHtml(text) {
+    if (!text) return '';
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;

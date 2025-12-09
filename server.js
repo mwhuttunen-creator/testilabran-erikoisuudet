@@ -123,6 +123,16 @@ app.post('/api/products', (req, res) => {
         return;
     }
     
+    if (quantity < 0 || !Number.isInteger(Number(quantity))) {
+        res.status(400).json({ error: 'Quantity must be a non-negative integer' });
+        return;
+    }
+    
+    if (price <= 0 || isNaN(price)) {
+        res.status(400).json({ error: 'Price must be a positive number' });
+        return;
+    }
+    
     db.run(
         'INSERT INTO products (name, description, quantity, price, category) VALUES (?, ?, ?, ?, ?)',
         [name, description || '', quantity, price, category || 'Uncategorized'],
@@ -139,6 +149,21 @@ app.post('/api/products', (req, res) => {
 // Update product
 app.put('/api/products/:id', (req, res) => {
     const { name, description, quantity, price, category } = req.body;
+    
+    if (!name || quantity === undefined || !price) {
+        res.status(400).json({ error: 'Name, quantity, and price are required' });
+        return;
+    }
+    
+    if (quantity < 0 || !Number.isInteger(Number(quantity))) {
+        res.status(400).json({ error: 'Quantity must be a non-negative integer' });
+        return;
+    }
+    
+    if (price <= 0 || isNaN(price)) {
+        res.status(400).json({ error: 'Price must be a positive number' });
+        return;
+    }
     
     db.run(
         'UPDATE products SET name = ?, description = ?, quantity = ?, price = ?, category = ? WHERE id = ?',
@@ -163,6 +188,11 @@ app.patch('/api/products/:id/quantity', (req, res) => {
     
     if (quantity === undefined) {
         res.status(400).json({ error: 'Quantity is required' });
+        return;
+    }
+    
+    if (quantity < 0 || !Number.isInteger(Number(quantity))) {
+        res.status(400).json({ error: 'Quantity must be a non-negative integer' });
         return;
     }
     
